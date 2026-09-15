@@ -18,16 +18,41 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_arguments()
-    data = load_csv(args.csv_file)
-    profile = profile_dataframe(data)
+    df = load_csv(args.csv_file)
+    profile = profile_dataframe(df)
 
+    print("\n----------------------------------")
+    print("General information about the file:")
+    print("----------------------------------")
     print(f"File: {args.csv_file}")
-    print(f"Rows: {len(data):,}")
-    print(f"Columns: {len(data.columns):,}")
+    print(f"\nRows: {len(df):,}")
+    print(f"Columns: {len(df.columns):,}")
     print("\nQuality profile:")
     print(profile.to_string(index=False))
-    print("\nPreview:")
-    print(data.head().to_string(index=False))
+    # print("\nPreview:")
+    # print(df.head().to_string(index=False))
+
+    # show number of rows with null salary
+    if "employees.csv" in str(args.csv_file) :
+        print("\n------------------------------")
+        print("Employee data quality checks:")
+        print("------------------------------")
+
+        count_null_salary = df['salary'].isnull().sum()
+        print(f"\nNumber of rows with null salary: {count_null_salary}")
+
+        df_negative_salary = df[df['salary'] < 0]
+        print(f"\nNumber of rows with negative salary: {len(df_negative_salary):,}\nPreview of negative salary records:")
+        print(df_negative_salary.head().to_string(index=False))
+
+        bad_records = df[df.duplicated(subset='emp_id', keep=False)].sort_values(by='emp_id')
+        print(f"\nNumber of bad/duplicate records: {len(bad_records):,}\nPreview of bad/duplicate records:")
+        print(bad_records.head().to_string(index=False))
+
+        df_2 = df.drop_duplicates(subset='emp_id', keep='first')
+        print(f"\nNumber of rows after dropping duplicates: {len(df_2):,}")
+
+    
 
 
 if __name__ == "__main__":
