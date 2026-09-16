@@ -53,7 +53,7 @@ def main() -> None:
     print(f"Preview of missing IDs in target file (with set operations):")
     print(missing_in_target.head().to_string(index=False))
 
-    # Missing IDs in target file (with pandasmerge operation)
+    # Missing IDs in target file (with pandas merge operation)
     merged_df = src_df.merge(tgt_df, on='transaction_id', how='left', indicator=True, suffixes=('_src', '_tgt'))
     missing_in_target_pandas = merged_df[merged_df['_merge'] == 'left_only']
     print(f"\nNumber of missing IDs in target file (with merge operation): {len(missing_in_target_pandas):,}")
@@ -74,10 +74,12 @@ def main() -> None:
     print(f"\nDaily totals aggregated:")
     print(df_aggregated.to_string(index=False))
 
-    # Product code clean (strip whitespace)
+    # Product code clean up (strip whitespace)
     src_df['product_code_clean'] = src_df['product_code'].str.strip()
     print(f"\nProduct code clean (source):")
     print(src_df['product_code_clean'].head().to_string(index=False))
+
+
 
 if __name__ == "__main__":
     main()
