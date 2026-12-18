@@ -21,11 +21,17 @@ def main() -> None:
     data = load_csv(args.csv_file)
     profile = profile_dataframe(data)
 
+    # print(f"Number of duplicate records: {data.duplicated().sum()}")
+
     print(f"File: {args.csv_file}")
     print(f"Rows: {len(data):,}")
     print(f"Columns: {len(data.columns):,}")
+    # print(f"Number of rows, columns: {data.shape}")
     print("\nQuality profile:")
     print(profile.to_string(index=False))
+    # print(f"Null count per column: \n{data.isnull().sum()}")
+    # print("\nHigh-level data summary: ") 
+    # print(data.info())
     print("\nPreview:")
     print(data.head().to_string(index=False))
 
